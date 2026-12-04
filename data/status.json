@@ -1,56 +1,56 @@
 {
-  "updated": "2026-12-03T03:43:15.653Z",
-  "hash": "606d836acc65",
-  "products": 38027,
+  "updated": "2026-12-04T05:45:28.684Z",
+  "hash": "a3264cca9c07",
+  "products": 38040,
   "chains": {
     "maxi": {
       "name": "Maxi",
-      "count": 10197,
+      "count": 10195,
       "source": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-delhaize-serbia-doo-beograd/",
-      "lastModified": "Wed, 02 Dec 2026 23:30:01 GMT"
+      "lastModified": "Thu, 03 Dec 2026 23:30:00 GMT"
     },
     "lidl": {
       "name": "Lidl",
-      "count": 3057,
+      "count": 3063,
       "source": "https://www.lidl.rs/explore/assets/webPriceData/rs/cene_proizvoda_Lidl.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-lidl/",
       "lastModified": null
     },
     "idea": {
       "name": "Idea",
-      "count": 20750,
+      "count": 20770,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Wed, 02 Dec 2026 05:09:07 GMT"
+      "lastModified": "Fri, 04 Dec 2026 05:25:00 GMT"
     },
     "roda": {
       "name": "Roda",
-      "count": 20750,
+      "count": 20770,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Wed, 02 Dec 2026 05:09:07 GMT"
+      "lastModified": "Fri, 04 Dec 2026 05:25:00 GMT"
     },
     "mercator": {
       "name": "Mercator",
-      "count": 20750,
+      "count": 20770,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Wed, 02 Dec 2026 05:09:07 GMT"
+      "lastModified": "Fri, 04 Dec 2026 05:25:00 GMT"
     },
     "univerexport": {
       "name": "Univerexport",
-      "count": 16823,
+      "count": 16832,
       "source": "https://ucloud.univerexport.rs/opendata/univer.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-univerexport-export-import-doo-1/",
-      "lastModified": "Wed, 02 Dec 2026 10:50:11 GMT"
+      "lastModified": "Thu, 03 Dec 2026 10:50:11 GMT"
     },
     "gomex": {
       "name": "Gomex",
-      "count": 7047,
+      "count": 7043,
       "source": "https://aswcene.gomex.rs/upload/cene_proizvoda_gomex.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-gomex-doo/",
-      "lastModified": "Thu, 03 Dec 2026 01:33:21 GMT"
+      "lastModified": "Fri, 04 Dec 2026 01:34:19 GMT"
     }
   },
   "problems": [
