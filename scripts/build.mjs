@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const OUT = process.argv[2] ?? 'out';
@@ -14,6 +14,9 @@ const SOURCES = [
   { dataset: PREFIX + 'univerexport-export-import-doo-1', chains: { univerexport: { name: 'Univerexport', formats: ['*'] } } },
   { dataset: PREFIX + 'gomex-doo', chains: { gomex: { name: 'Gomex', formats: ['*'] } } },
 ];
+const SAME_AS = { roda: 'idea', mercator: 'idea' };
+const JSON_TIMEOUT_MS = 30_000;
+const CSV_TIMEOUT_MS = 180_000;
 const NAME_ORDER = ['lidl', 'maxi', 'gomex', 'idea', 'roda', 'mercator', 'univerexport'];
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'dj').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -52,12 +55,12 @@ function splitLine(line) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { accept: 'application/json' } });
+  const r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(JSON_TIMEOUT_MS) });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();
 }
 async function readCsv(url, onRow) {
-  const r = await fetch(url);
+  const r = await fetch(url, { signal: AbortSignal.timeout(CSV_TIMEOUT_MS) });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   const decoder = new TextDecoder('utf-8');
   let buf = '', idx = null, lines = 0;
@@ -153,9 +156,63 @@ for (const src of SOURCES) {
   if (!used) problems.push(`${src.dataset}: no current price list`);
 }
 
+// Fall back to the previous build for chains that failed this time, so one broken
+// source does not silently drop a chain from the published data.
+async function loadPrevious() {
+  try {
+    return JSON.parse(await readFile(`${OUT}/prices.json`, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+async function loadPreviousStatus() {
+  try {
+    return JSON.parse(await readFile(`${OUT}/status.json`, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+const prevData = await loadPrevious();
+const prevStatus = await loadPreviousStatus();
+for (const src of SOURCES) {
+  for (const [id, ch] of Object.entries(src.chains)) {
+    if (chainsMeta[id]) continue;
+    const prevChain = prevData?.chains?.find((c) => c.id === id);
+    const idx = prevData?.chains?.findIndex((c) => c.id === id) ?? -1;
+    if (!prevChain) {
+      console.warn(`WARNING: ${ch.name}: no fresh data and no previous data to fall back to; chain omitted`);
+      problems.push(`${ch.name}: dropped (no fresh data, no previous data)`);
+      continue;
+    }
+    const baseIdx = SAME_AS[id] ? prevData.chains.findIndex((c) => c.id === SAME_AS[id]) : -1;
+    let restored = 0;
+    for (const [barcode, name, brandIdx, catIdx, unit, offers] of prevData.products) {
+      // Roda/Mercator offers are omitted when identical to Idea, so reuse Idea's offer in that case.
+      const offer = offers.find((o) => o[0] === idx) ?? (baseIdx >= 0 ? offers.find((o) => o[0] === baseIdx) : null);
+      if (!offer) continue;
+      const [, price, regular, promoEnd] = offer;
+      let p = products.get(barcode);
+      if (!p) products.set(barcode, (p = { names: {}, brand: prevData.brands[brandIdx] ?? '', cat: catIndex(prevData.cats[catIdx] ?? ''), unit, prices: {} }));
+      p.names[id] = name;
+      // Previous files keep only "MM-DD" for the promo end; pad it so the later slice(5) works unchanged.
+      p.prices[id] = [price, regular ?? price, promoEnd ? `0000-${promoEnd}` : '', 0, ''];
+      restored++;
+    }
+    console.warn(`WARNING: ${ch.name}: fetch failed, reusing previous data (${restored} products)`);
+    problems.push(`${ch.name}: stale data reused from previous build`);
+    chainsMeta[id] = {
+      name: ch.name,
+      count: restored,
+      source: prevStatus?.chains?.[id]?.source ?? '',
+      dataset: prevChain.dataset,
+      lastModified: prevStatus?.chains?.[id]?.lastModified ?? null,
+      stale: true,
+    };
+  }
+}
+
 const pretty = (s) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
 const chainIds = Object.keys(chainsMeta);
-const SAME_AS = { roda: 'idea', mercator: 'idea' };
 const brands = [];
 const brandIdx = new Map();
 const brandOf = (b) => {
