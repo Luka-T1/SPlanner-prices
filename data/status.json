@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-31T12:56:41.910Z",
-  "hash": "d811490b6ca6",
-  "products": 38233,
+  "updated": "2027-01-01T13:29:42.290Z",
+  "hash": "5f55818713c2",
+  "products": 38192,
   "chains": {
     "maxi": {
       "name": "Maxi",
-      "count": 10095,
+      "count": 10036,
       "source": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-delhaize-serbia-doo-beograd/",
-      "lastModified": "Wed, 30 Dec 2026 23:30:01 GMT"
+      "lastModified": "Thu, 31 Dec 2026 23:40:00 GMT"
     },
     "lidl": {
       "name": "Lidl",
@@ -19,38 +19,38 @@
     },
     "idea": {
       "name": "Idea",
-      "count": 21058,
+      "count": 21063,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Thu, 31 Dec 2026 06:15:54 GMT"
+      "lastModified": "Fri, 01 Jan 2027 05:44:27 GMT"
     },
     "roda": {
       "name": "Roda",
-      "count": 21058,
+      "count": 21063,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Thu, 31 Dec 2026 06:15:54 GMT"
+      "lastModified": "Fri, 01 Jan 2027 05:44:27 GMT"
     },
     "mercator": {
       "name": "Mercator",
-      "count": 21058,
+      "count": 21063,
       "source": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-idea-marketi-doo/",
-      "lastModified": "Thu, 31 Dec 2026 06:15:54 GMT"
+      "lastModified": "Fri, 01 Jan 2027 05:44:27 GMT"
     },
     "univerexport": {
       "name": "Univerexport",
-      "count": 16667,
+      "count": 16658,
       "source": "https://ucloud.univerexport.rs/opendata/univer.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-univerexport-export-import-doo-1/",
-      "lastModified": "Thu, 31 Dec 2026 10:50:11 GMT"
+      "lastModified": "Fri, 01 Jan 2027 10:50:13 GMT"
     },
     "gomex": {
       "name": "Gomex",
       "count": 7029,
       "source": "https://aswcene.gomex.rs/upload/cene_proizvoda_gomex.csv",
       "dataset": "https://data.gov.rs/sr/datasets/cenovnici-proizvoda-prema-pravilniku-o-uslovima-sadrzaju-i-nacinu-objavljivanja-cenovnika-gomex-doo/",
-      "lastModified": "Thu, 31 Dec 2026 01:33:38 GMT"
+      "lastModified": "Fri, 01 Jan 2027 01:36:07 GMT"
     }
   },
   "problems": [
